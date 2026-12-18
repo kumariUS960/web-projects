@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandem Street Cycles (sample project)</title>
+<meta name="description" content="A sample project: a one-page website for a made-up bike repair shop, with a repair price picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<style>
+  :root { --pine: #0B5A47; --mint: #DDF1E8; --orange: #F0562E; --dark: #0A2E26; --line: #BFD9CF; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; color: var(--dark); background: #fff; font: 400 1.125rem/1.5 "Familjen Grotesk", "Segoe UI", sans-serif; }
+  h1, h2, p, ul, dl, dd, fieldset, legend { margin: 0; padding: 0; border: 0; }
+  ul { list-style: none; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+
+  .notice { background: var(--dark); color: #fff; padding: 0.6rem 1.25rem; font-size: 1rem; text-align: center; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 2rem; padding: 1.1rem clamp(1.25rem, 5vw, 4rem); }
+  .top strong { font-size: 1.35rem; color: var(--pine); }
+  .top nav { display: flex; gap: 1.5rem; }
+
+  /* Phones: the bike sits on top and stays in view. Wide screens: it sits on the right. */
+  .shop { display: grid; }
+  .bike { position: sticky; top: 0; z-index: 1; background: var(--mint); padding: 1rem 1.25rem; display: grid; place-items: center; }
+  .bike svg { width: 100%; height: clamp(7.5rem, 22vh, 11rem); }
+  .bike g { transition: opacity 0.3s; }
+  .bike [data-picked] g { opacity: 0.16; }
+  .bike [data-picked~="puncture"] .tyres,
+  .bike [data-picked~="wheel"] .tyres,
+  .bike [data-picked~="wheel"] .spokes,
+  .bike [data-picked~="brakes"] .gears,
+  .bike [data-picked~="service"] g { opacity: 1; }
+
+  .book { padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4rem); }
+  h1 { font-size: clamp(2.6rem, 6.2vw, 5rem); line-height: 1; letter-spacing: -0.035em; text-wrap: balance; }
+  .lead { margin-top: 1rem; font-size: 1.25rem; max-width: 32rem; }
+  h2, legend { font-size: 1.6rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+
+  form { margin-top: 2.5rem; max-width: 40rem; }
+  .repair { display: grid; grid-template-columns: auto 1fr auto; gap: 0 1rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .repair input { width: 1.5rem; height: 1.5rem; accent-color: var(--pine); grid-row: span 2; }
+  .repair b { font-size: 1.1875rem; }
+  .repair .price { font-weight: 700; font-size: 1.1875rem; }
+  .repair small { grid-column: 2 / -1; font-size: 1rem; }
+  .repair:has(:disabled) { cursor: default; color: #4F6A62; }
+
+  .total { margin-top: 1.5rem; padding: 1.1rem 1.25rem; background: var(--pine); color: #fff; border-radius: 12px; }
+  .total output { font-size: 1.35rem; font-weight: 700; }
+
+  .fields { display: grid; gap: 1.1rem; margin-top: 2.25rem; }
+  .fields label { display: grid; gap: 0.3rem; font-weight: 700; }
+  .fields input, .fields select { font: inherit; font-weight: 400; color: inherit; background: #fff; padding: 0.75rem 0.9rem; border: 2px solid var(--pine); border-radius: 8px; width: 100%; }
+  button { justify-self: start; font: inherit; font-weight: 700; color: #fff; background: var(--dark); border: 0; border-radius: 99px; padding: 0.95rem 1.75rem; cursor: pointer; }
+  button:hover { background: var(--pine); }
+  .message { font-weight: 700; }
+  .message:empty { display: none; }
+
+  .visit { background: var(--mint); padding: clamp(2.5rem, 6vw, 5rem) clamp(1.25rem, 5vw, 4rem); display: grid; gap: 2rem 4rem; }
+  .visit p { margin-top: 0.75rem; max-width: 30rem; }
+  .hours { margin-top: 0.75rem; max-width: 24rem; }
+  .hours div { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
+
+  @media (min-width: 900px) {
+    .shop { grid-template-columns: 1.05fr 1fr; }
+    .bike { order: 2; height: 100vh; padding: 3rem; }
+    .bike svg { height: auto; max-width: 40rem; }
+    .fields { grid-template-columns: 1fr 1fr; }
+    .fields .wide, .fields button, .fields .message { grid-column: 1 / -1; }
+    .visit { grid-template-columns: 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .bike g { transition: none; } }
+</style>
+</head>
+<body>
+  <p class="notice">Sample project. Tandem Street Cycles is a made-up shop. <a href="../../index.html">Back to my portfolio</a></p>
+
+  <header class="top">
+    <strong>Tandem Street Cycles</strong>
+    <nav aria-label="Main"><a href="#repairs">Repairs</a><a href="#visit">Find us</a></nav>
+  </header>
+
+  <main>
+    <div class="shop">
+      <div class="bike">
+        <svg id="bike" viewBox="0 0 360 210" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="A bike. The parts you choose to repair stand out.">
+          <g class="spokes" stroke="#0B5A47" stroke-width="2">
+            <path d="M82 76v124M20 138h124M38 94l88 88M126 94l-88 88M278 76v124M216 138h124M234 94l88 88M322 94l-88 88"/>
+          </g>
+          <g class="tyres" stroke="#0B5A47" stroke-width="7"><circle cx="82" cy="138" r="62"/><circle cx="278" cy="138" r="62"/></g>
+          <g class="frame" stroke="#F0562E" stroke-width="9"><path d="M82 138 136 62h108l-76 76H82M168 138 128 44M278 138 238 34"/></g>
+          <g class="frame" stroke="#0A2E26" stroke-width="9"><path d="M106 42h42M238 34h34c12 0 14 18 2 20"/></g>
+          <g class="gears" stroke="#0A2E26" stroke-width="5">
+            <path d="M82 127h86M82 149h86" stroke-width="3"/>
+            <circle cx="82" cy="138" r="11" fill="#DDF1E8"/>
+            <circle cx="168" cy="138" r="16" fill="#DDF1E8"/>
+            <path d="m168 138 14 34M172 174h22"/>
+            <path d="M120 72l14 10M248 72l16-5" stroke-width="7"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="book">
+        <h1>Your bike, fixed by Friday.</h1>
+        <p class="lead">Choose what needs fixing to see the price. Drop it off before work and we’ll text you when it’s ready to ride.</p>
+
+        <form id="form">
+          <fieldset id="repairs">
+            <legend>What needs fixing?</legend>
+            <label class="repair"><input type="checkbox" value="puncture" data-price="12" data-days="0"><b>Puncture</b><span class="price">$12</span><small>New inner tube, while you wait</small></label>
+            <label class="repair"><input type="checkbox" value="brakes" data-price="35" data-days="1"><b>Brakes and gears</b><span class="price">$35</span><small id="brakes-note">Adjusted and tested, ready the same day</small></label>
+            <label class="repair"><input type="checkbox" value="service" data-price="95" data-days="3"><b>Full service</b><span class="price">$95</span><small>Cleaned, checked and adjusted, ready in three days</small></label>
+            <label class="repair"><input type="checkbox" value="wheel" data-price="60" data-days="4"><b>Wheel rebuild</b><span class="price">$60</span><small>New spokes, trued by hand, ready in four days</small></label>
+          </fieldset>
+
+          <p class="total"><output id="total">Choose a repair to see the price</output></p>
+
+          <div class="fields">
+            <label>Your name<input name="name" autocomplete="name" required></label>
+            <label>Mobile number<input name="phone" type="tel" autocomplete="tel" required></label>
+            <label class="wide">Drop-off day
+              <select name="day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select>
+            </label>
+            <button type="submit">Book a repair</button>
+            <p class="message" id="message" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section class="visit" id="visit">
+      <div>
+        <h2>Find us</h2>
+        <p>14 Tandem Street, behind the market hall. There’s a ramp at the side door, so you don’t have to carry your bike up the steps.</p>
+      </div>
+      <div>
+        <h2>Opening hours</h2>
+        <dl class="hours">
+          <div><dt>Monday to Friday</dt><dd>7:30 to 18:00</dd></div>
+          <div><dt>Saturday</dt><dd>9:00 to 16:00</dd></div>
+          <div><dt>Sunday</dt><dd>Closed</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('form');
+    const bike = document.getElementById('bike');
+    const total = document.getElementById('total');
+    const message = document.getElementById('message');
+    const brakes = form.querySelector('[value="brakes"]');
+    const service = form.querySelector('[value="service"]');
+    const brakesNote = document.getElementById('brakes-note');
+
+    function update() {
+      // A full service already covers brakes and gears, so nobody pays twice.
+      if (service.checked) brakes.checked = false;
+      brakes.disabled = service.checked;
+      brakesNote.textContent = service.checked ? 'Included in the full service' : 'Adjusted and tested, ready the same day';
+
+      const picked = [...form.querySelectorAll('[type="checkbox"]:checked')];
+      const price = picked.reduce((sum, box) => sum + Number(box.dataset.price), 0);
+      const days = Math.max(...picked.map((box) => Number(box.dataset.days)));   // the slowest job decides
+      const ready = { 0: 'ready while you wait', 1: 'ready the same day', 3: 'ready in three days', 4: 'ready in four days' };
+
+      if (picked.length) {
+        total.textContent = `$${price}, ${ready[days]}`;
+        bike.dataset.picked = picked.map((box) => box.value).join(' ');
+      } else {
+        total.textContent = 'Choose a repair to see the price';
+        delete bike.dataset.picked;
+      }
+      message.textContent = '';
+    }
+
+    form.addEventListener('change', update);
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.querySelector('[type="checkbox"]:checked')) {
+        message.textContent = 'Choose at least one repair first.';
+        return;
+      }
+      // On a real site, this is where the booking would be sent to the shop.
+      message.textContent = `Thanks, see you on ${form.day.value}. This is a sample site, so nothing was sent.`;
+    });
+
+    update();
+  </script>
+</body>
+</html>
