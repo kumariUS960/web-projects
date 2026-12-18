@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitefield product (sample project)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Public+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="product-page">
+  <main id="page"></main>
+  <p class="notice">Sample project. Kitefield is a made-up drinks brand, and this information is invented.</p>
+
+  <script src="products.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    // Read the code from the web address, e.g. product.html?code=KF-101
+    const code = new URLSearchParams(location.search).get('code');
+    const product = products.find((item) => item.code === code);
+    const page = document.getElementById('page');
+
+    if (product) {
+      showProduct(product);
+    } else {
+      page.innerHTML = `
+        <div class="missing">
+          <h1>We can’t find that drink</h1>
+          <p>Check the code on the label, or choose from the full list.</p>
+          <a class="more" href="index.html">See all drinks</a>
+        </div>`;
+    }
+
+    function showProduct(item) {
+      document.title = `${item.name}, Kitefield (sample project)`;
+      document.body.style.setProperty('--colour', item.colour);
+      document.body.style.setProperty('--ink', item.ink);
+
+      const parts = item.recycling.map((row) => `
+        <li>
+          <h3>${row.part}</h3>
+          <p class="material">${row.material}</p>
+          <p>${row.action}</p>
+        </li>`).join('');
+
+      const nutrition = Object.entries(item.nutrition).map(([name, amount]) => `
+        <tr${name.startsWith('of which') ? ' class="sub"' : ''}><th scope="row">${name}</th><td>${amount}</td></tr>`).join('');
+
+      page.innerHTML = `
+        <header class="product-top">
+          <div>
+            <h1>${item.name}</h1>
+            <p>${item.intro}</p>
+            <p class="size">${item.size}</p>
+          </div>
+          ${drawPack(item)}
+        </header>
+        <div class="details">
+          <section>
+            <h2>How to recycle it</h2>
+            <ul class="parts">${parts}</ul>
+            <p class="small">Rules differ by area, so check what your local service accepts.</p>
+          </section>
+          <section>
+            <h2>Ingredients</h2>
+            <p>${item.ingredients}</p>
+            <p><strong>Allergens:</strong> ${item.allergens}</p>
+          </section>
+          <section>
+            <h2>Nutrition per 100 ml</h2>
+            <table><tbody>${nutrition}</tbody></table>
+          </section>
+          <a class="more" href="index.html">See all drinks</a>
+        </div>`;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+:root { --colour: #F47C8E; --ink: #2A1420; --heading: "Bowlby One", Impact, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.55 "Public Sans", "Segoe UI", sans-serif; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h1, .shelf-link h2 { font-family: var(--heading); font-weight: 400; line-height: 1.05; text-wrap: balance; }
+.notice { padding: 0.75rem 1.25rem; font-size: 0.9375rem; text-align: center; }
+.pack { display: block; height: auto; }
+
+/* Product list */
+.shelf-page { min-height: 100vh; display: flex; flex-direction: column; }
+.shelf-intro { padding: clamp(1.5rem, 4vw, 3rem) 1.25rem; text-align: center; }
+.shelf-intro h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+.shelf-intro p { max-width: 34rem; margin: 0.75rem auto 0; font-size: 1.1875rem; }
+.shelf { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.shelf-item {
+  background: var(--colour); color: var(--ink);
+  padding: 2.5rem 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 1.75rem;
+}
+.shelf-link { display: grid; justify-items: center; gap: 1.25rem; text-decoration: none; text-align: center; }
+.shelf-link .pack { width: 9rem; transition: transform 0.25s; }
+.shelf-link:hover .pack { transform: rotate(-4deg); }
+.shelf-link h2 { font-size: 1.6rem; max-width: 12ch; min-height: 2.1em; display: grid; place-items: center; }
+.code { width: 10rem; margin-top: auto; text-align: center; font-size: 0.9375rem; }
+.code svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+.code p { margin-top: 0.6rem; font-weight: 700; }
+
+/* Product page */
+.product-top {
+  background: var(--colour); padding: 2rem max(1.25rem, calc(50% - 27rem)) 0;
+  display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: start; overflow: hidden;
+}
+.product-top h1 { font-size: clamp(1.6rem, 8.2vw, 4.25rem); }
+.product-top p { margin-top: 0.9rem; font-size: 1.125rem; max-width: 24rem; }
+.product-top .size { font-weight: 700; padding-bottom: 2rem; }
+.product-top .pack { width: clamp(6.5rem, 26vw, 13rem); margin-bottom: -3rem; }
+.details { max-width: 56.5rem; margin-inline: auto; padding: 2.5rem 1.25rem; display: grid; gap: 2.75rem; }
+.details h2 { font-size: 1.5rem; line-height: 1.2; margin-bottom: 0.9rem; }
+.details section > p + p { margin-top: 0.75rem; }
+.parts { display: grid; gap: 0.6rem; }
+.parts li { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0 1rem; padding: 1rem 1.1rem; border-left: 10px solid var(--colour); background: color-mix(in srgb, var(--colour) 16%, white); }
+.parts h3 { font-size: 1.0625rem; }
+.parts .material { grid-column: 1; }
+.parts p:last-child { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-weight: 600; }
+.details .small { margin-top: 0.75rem; font-size: 0.9375rem; }
+table { width: 100%; max-width: 30rem; border-collapse: collapse; }
+th, td { padding: 0.6rem 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 25%, white); text-align: left; font-weight: 400; }
+td { text-align: right; font-variant-numeric: tabular-nums; }
+.sub th { padding-left: 1.25rem; }
+.more { justify-self: start; display: inline-block; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; padding: 0.85rem 1.3rem; border-radius: 99px; }
+.missing { padding: 4rem 1.25rem; max-width: 34rem; margin-inline: auto; }
+.missing h1 { font-size: 2.5rem; }
+.missing p { margin: 1rem 0 1.75rem; }
+@media (min-width: 760px) { .product-top { padding-top: 3.5rem; } }
+@media (prefers-reduced-motion: reduce) { .shelf-link .pack { transition: none; } }

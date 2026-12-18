@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitefield product pages (sample project)</title>
+<meta name="description" content="A sample project: product information pages opened by a QR code on the label.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Public+Sans:wght@400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="shelf-page">
+  <p class="notice">Sample project. Kitefield is a made-up drinks brand. <a href="../../index.html">Back to my portfolio</a></p>
+
+  <header class="shelf-intro">
+    <h1>Scan a drink</h1>
+    <p>Point your phone at a code, or select a drink, to see how to recycle it and what’s inside.</p>
+  </header>
+
+  <main class="shelf" id="shelf"></main>
+
+  <!-- A free, open-source library that turns text into a QR code. -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"
+          integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k"
+          crossorigin="anonymous"></script>
+  <script src="products.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    // Makes a QR code as an SVG image, so it stays sharp at any print size.
+    function makeCode(text) {
+      const code = qrcode(0, 'M');   // 0 = smallest size that fits, M = still scans if slightly damaged
+      code.addData(text);
+      code.make();
+      return code.createSvgTag({ cellSize: 4, margin: 16, scalable: true });
+    }
+
+    const shelf = document.getElementById('shelf');
+
+    for (const product of products) {
+      const address = productAddress(product);
+      const hasLibrary = typeof qrcode === 'function';
+      const svg = hasLibrary ? makeCode(address) : '';
+
+      const item = document.createElement('article');
+      item.className = 'shelf-item';
+      item.style.setProperty('--colour', product.colour);
+      item.style.setProperty('--ink', product.ink);
+      item.innerHTML = `
+        <a class="shelf-link" href="${address}">
+          ${drawPack(product)}
+          <h2>${product.name}</h2>
+        </a>
+        <div class="code">
+          ${hasLibrary ? svg : '<p>The QR code needs an internet connection.</p>'}
+          <p>${product.code}</p>
+          ${hasLibrary ? `<a download="${product.code}.svg" href="data:image/svg+xml,${encodeURIComponent(svg)}">Download code</a>` : ''}
+        </div>`;
+      shelf.append(item);
+    }
+  </script>
+</body>
+</html>
