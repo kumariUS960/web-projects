@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Kumari, freelance web developer</title>
+<meta name="description" content="Kumari is a freelance web developer who builds and fixes websites for small businesses.">
+<meta property="og:title" content="Kumari, freelance web developer">
+<meta property="og:description" content="Websites built and fixed for small businesses.">
+<meta name="theme-color" content="#FFBF1F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A0F3A'/%3E%3Crect x='6' y='8' width='14' height='16' rx='2' fill='%23FFBF1F'/%3E%3Crect x='23' y='8' width='3' height='16' rx='1.5' fill='%23fff'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Atkinson+Hyperlegible+Next:wght@400..700&display=swap">
+
+<style>
+  :root {
+    --marigold: #FFBF1F;
+    --aubergine: #2A0F3A;
+    --violet: #6B2FB3;
+    --lilac: #EFE9F6;
+    --plum-grey: #5E4A6B;
+    --white: #FFFFFF;
+
+    --display: "Anybody", "Arial Black", sans-serif;
+    --body: "Atkinson Hyperlegible Next", "Segoe UI", sans-serif;
+
+    --gutter: clamp(1.25rem, 5vw, 4.5rem);
+    --section: clamp(4.5rem, 10vw, 8.5rem);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--white);
+    color: var(--aubergine);
+    font: 400 1.125rem/1.6 var(--body);
+  }
+  h1, h2, h3, p, dl, dd, ol, ul, figure, blockquote { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  svg, img { display: block; max-width: 100%; }
+  a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 0.08em; }
+  :focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { max-width: 82rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+  .skip {
+    position: absolute; left: 1rem; top: -4rem; z-index: 10;
+    background: var(--aubergine); color: var(--white); padding: 0.6rem 1rem; border-radius: 6px;
+  }
+  .skip:focus { top: 1rem; }
+
+  h2 {
+    font: 750 clamp(2rem, 4.2vw, 3.4rem)/1.05 var(--display);
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  h3 { font: 700 1.5rem/1.2 var(--display); letter-spacing: -0.005em; }
+
+  .button {
+    display: inline-block;
+    background: var(--aubergine); color: var(--white);
+    font-weight: 600; text-decoration: none;
+    padding: 0.85rem 1.4rem; border-radius: 8px;
+  }
+  .button:hover { background: var(--violet); }
+
+
+  /* ---------- Hero ---------- */
+  .hero { background: var(--marigold); padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+
+  .nav {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 0.5rem 2rem; padding-block: 1.4rem;
+  }
+  .nav-name { font: 750 1.15rem/1.2 var(--display); text-decoration: none; }
+  .nav ul { display: flex; gap: 1.6rem; }
+  .nav li a { display: block; padding-block: 0.35rem; text-decoration: none; font-weight: 600; }
+  .nav li a:hover { text-decoration: underline; }
+
+  h1 {
+    --w-min: 58; --w-max: 106;
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 6.1vw, 5.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.01em;
+    word-spacing: 0.07em;
+    font-variation-settings: "wdth" var(--w, 106);
+    margin-top: clamp(1.25rem, 3vw, 2.5rem);
+  }
+  h1 .line { display: block; white-space: nowrap; }
+
+  .pitch {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 1.25rem 3rem; margin-block: clamp(1.25rem, 2.5vw, 2rem);
+  }
+  .pitch p { max-width: 36rem; font-size: 1.25rem; line-height: 1.5; }
+
+  .stage { --zoom: 1; position: relative; padding-right: 34px; }
+  .frame {
+    position: relative; width: 100%;
+    height: 29rem; overflow: hidden;
+    background: var(--white);
+    border: 3px solid var(--aubergine); border-radius: 12px 0 0 12px;
+  }
+  .handle {
+    position: absolute; top: 0; bottom: 0; left: 100%;
+    width: 34px; margin-left: -34px;
+    display: grid; place-items: center;
+    background: var(--aubergine); border-radius: 0 12px 12px 0;
+    cursor: ew-resize; touch-action: none; user-select: none;
+  }
+  .handle::before {
+    content: ""; width: 12px; height: 44px;
+    background: linear-gradient(90deg, var(--marigold) 0 3px, transparent 3px 9px, var(--marigold) 9px);
+  }
+  .handle:focus-visible { outline-color: var(--white); outline-offset: -6px; }
+  .readout { margin-top: 0.9rem; font-size: 1rem; }
+  .readout output { font-weight: 700; }
+
+  /* ---------- Sample site inside the hero frame ---------- */
+  .site {
+    --pine: #0B5A47; --mint: #DDF1E8;
+    container: site / inline-size;
+    height: 100%; zoom: var(--zoom);
+    color: #0A2E26; line-height: 1.4; user-select: none;
+  }
+  .site-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; }
+  .site-nav b { font-size: 18px; color: var(--pine); }
+  .site-links { display: none; gap: 24px; font-size: 15px; }
+  .site-menu { width: 22px; height: 14px; border-block: 3px solid var(--pine); }
+  .site-hero { background: var(--mint); display: grid; }
+  .site-art { padding: 20px 24px 0; }
+  .site-art svg { width: 100%; max-height: 130px; }
+  .site-copy { padding: 16px 18px 22px; }
+  .site-copy strong { display: block; font-size: 28px; line-height: 1.08; letter-spacing: -0.02em; }
+  .site-copy span { display: block; margin-top: 8px; font-size: 15px; max-width: 34ch; }
+  .site-copy i {
+    display: block; margin-top: 14px; padding: 11px 16px; text-align: center;
+    background: var(--pine); color: #fff; border-radius: 99px;
+    font-style: normal; font-weight: 600; font-size: 15px;
+  }
+  .site-jobs { display: grid; padding: 6px 18px; font-size: 15px; }
+  .site-jobs div { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid #CFE3DB; }
+  .site-jobs b { font-weight: 600; }
+
+  @container site (min-width: 500px) {
+    .site-hero { grid-template-columns: 1fr 1fr; align-items: center; min-height: 270px; }
+    .site-copy { order: -1; padding: 24px; }
+    .site-copy strong { font-size: 34px; }
+    .site-copy i { display: inline-block; }
+    .site-art { padding: 24px 24px 24px 0; }
+    .site-art svg { max-height: 200px; }
+    .site-nav, .site-jobs { padding-inline: 24px; }
+    .site-jobs { grid-template-columns: 1fr 1fr; column-gap: 32px; padding-top: 14px; }
+  }
+  @container site (min-width: 820px) {
+    .site-links { display: flex; }
+    .site-menu { display: none; }
+    .site-nav { padding: 18px 40px; }
+    .site-hero { grid-template-columns: 5fr 6fr; min-height: 290px; }
+    .site-copy { padding: 24px 24px 24px 40px; }
+    .site-copy strong { font-size: 46px; }
+    .site-copy span { font-size: 17px; }
+    .site-art { padding: 20px 40px 20px 0; }
+    .site-art svg { max-height: 250px; }
+    .site-jobs { grid-template-columns: repeat(4, 1fr); padding: 18px 40px; }
+    .site-jobs div { display: block; border: 0; border-top: 3px solid var(--pine); padding-top: 10px; }
+    .site-jobs b { display: block; }
+  }
+
+  /* ---------- Work ---------- */
+  .work { padding-block: var(--section); }
+  .work h2 { margin-bottom: 1rem; }
+  .work h2 + .project { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .work h2.work-samples { margin-top: var(--section); }
+  .work-intro { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+
+  .shot { width: 100%; height: auto; border-radius: 10px; border: 2px solid var(--lilac); }
+  .project h3 { margin-top: 1.4rem; }
+  .project dt { font-weight: 700; }
+  .project dd { color: var(--plum-grey); }
+  .project dd + dt { margin-top: 0.9rem; }
+  .open { display: inline-block; margin-top: 1.1rem; font-weight: 600; color: var(--violet); }
+  .shot-link { display: block; }
+  .work-intro { max-width: 36rem; font-size: 1.25rem; line-height: 1.5; }
+
+  .project-lead { margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .project-lead h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+  .project-lead dl { margin-top: 1rem; display: grid; gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem); }
+  .project-side { display: grid; gap: 0 clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .project-side dl { margin-top: 0.75rem; }
+  .project-pair { margin-top: clamp(3rem, 6vw, 5rem); display: grid; gap: 3rem clamp(2rem, 4vw, 3.5rem); }
+  .project-pair dl { margin-top: 0.75rem; }
+
+  /* ---------- Services ---------- */
+  .services { background: var(--lilac); padding-block: var(--section); }
+  .services h2 { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .service { display: grid; gap: 0.6rem 3rem; padding-block: 2rem; border-top: 2px solid var(--aubergine); }
+  .service p { max-width: 38rem; }
+
+  /* ---------- Process ---------- */
+  .process { padding-block: var(--section); }
+  .process ol { margin-top: clamp(2rem, 4vw, 3.5rem); display: grid; gap: 2.25rem 2.5rem; counter-reset: step; }
+  .process li { counter-increment: step; }
+  .process li::before {
+    content: counter(step);
+    display: block; margin-bottom: 0.6rem;
+    font: 800 3.5rem/1 var(--display); color: var(--violet);
+  }
+  .process li p { margin-top: 0.4rem; color: var(--plum-grey); max-width: 32rem; }
+
+  /* ---------- About ---------- */
+  .about { padding-bottom: var(--section); }
+  .about-grid { display: grid; gap: 1.25rem clamp(2rem, 6vw, 6rem); }
+  .about p { max-width: 38rem; font-size: 1.25rem; line-height: 1.55; }
+  .about p + p { margin-top: 1.1rem; }
+
+  /* ---------- Contact ---------- */
+  .contact { background: var(--aubergine); color: var(--white); padding-block: var(--section) 2.5rem; }
+  .contact :focus-visible { outline-color: var(--marigold); }
+  .contact-intro { max-width: 36rem; margin-top: 1.25rem; font-size: 1.25rem; line-height: 1.5; }
+  .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 2rem; }
+  .contact .button { background: var(--marigold); color: var(--aubergine); }
+  .contact .button:hover { background: var(--white); }
+  .footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem;
+    margin-top: var(--section); font-size: 1rem;
+  }
+
+  /* ---------- Wider screens ---------- */
+  @media (min-width: 760px) {
+    h1 .join { display: inline; }
+    .project-lead dl { grid-template-columns: repeat(3, 1fr); }
+    .project-side { grid-template-columns: 7fr 5fr; }
+    .project-pair { grid-template-columns: 1fr 1fr; }
+    .service { grid-template-columns: 4fr 7fr; align-items: baseline; }
+    .process ol { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 4fr 7fr; }
+  }
+  @media (min-width: 1080px) {
+    .process ol { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 759px) {
+    h1 { --w-min: 50; --w-max: 77; font-size: clamp(2.3rem, 12.4vw, 5rem); }
+    .stage { --zoom: 0.55; }
+    .frame { height: 19rem; }
+  }
+  @media (max-width: 440px) {
+    .nav ul { width: 100%; justify-content: space-between; gap: 1rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#work">Skip to my work</a>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main">
+      <a class="nav-name" href="#">Kumari</a>
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <h1 id="headline">
+      <span class="line">I build websites</span>
+      <span class="line"><span class="line join">that fit </span><span class="line join">your business</span></span>
+    </h1>
+
+    <div class="pitch">
+      <p>I’m a freelance web developer for small businesses. Your site will load quickly, look right on any screen and make it easy for customers to contact you.</p>
+      <a class="button" href="#contact">Tell me about your project</a>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="frame" id="frame">
+        <div class="site" role="img" aria-label="Sample website for a bike repair shop. Its layout changes to suit the width of the screen.">
+          <div class="site-nav">
+            <b>Tandem Street Cycles</b>
+            <div class="site-links"><span>Repairs</span><span>Find us</span></div>
+            <div class="site-menu"></div>
+          </div>
+          <div class="site-hero">
+            <div class="site-art">
+              <svg viewBox="0 0 360 210" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <g stroke="#0B5A47" stroke-width="7">
+                  <circle cx="82" cy="138" r="62"/><circle cx="278" cy="138" r="62"/>
+                </g>
+                <g stroke="#0B5A47" stroke-width="1.5" opacity=".55">
+                  <path d="M82 76v124M20 138h124M38 94l88 88M126 94l-88 88M278 76v124M216 138h124M234 94l88 88M322 94l-88 88"/>
+                </g>
+                <g stroke="#F0562E" stroke-width="9">
+                  <path d="M82 138 136 62h108l-76 76H82M168 138 128 44M278 138 238 34"/>
+                </g>
+                <g stroke="#0A2E26" stroke-width="9">
+                  <path d="M106 42h42M238 34h34c12 0 14 18 2 20"/>
+                </g>
+                <circle cx="168" cy="138" r="15" fill="#DDF1E8" stroke="#0A2E26" stroke-width="6"/>
+                <path d="m168 138 14 34M172 174h22" stroke="#0A2E26" stroke-width="6"/>
+              </svg>
+            </div>
+            <div class="site-copy">
+              <strong>Your bike, fixed by Friday.</strong>
+              <span>Drop it off before work. We’ll text you when it’s ready to ride.</span>
+              <i>Book a repair</i>
+            </div>
+          </div>
+          <div class="site-jobs">
+            <div><b>Puncture</b><span>While you wait</span></div>
+            <div><b>Brakes and gears</b><span>Same day</span></div>
+            <div><b>Full service</b><span>Three days</span></div>
+            <div><b>Wheel rebuild</b><span>Four days</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="handle" id="handle" role="slider" tabindex="0"
+           aria-label="Width of the sample website" aria-orientation="horizontal"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"></div>
+    </div>
+    <p class="readout">Drag the sample’s right edge to resize it. You’re seeing the <output id="device">laptop</output> layout. <a href="samples/bike-shop/index.html">Open the full bike shop site</a></p>
+  </div>
+</header>
+
+<main>
+  <section class="work" id="work">
+    <div class="wrap">
+      <h2>Recent work</h2>
+
+      <article class="project project-lead">
+        <img class="shot" src="images/dreamway.jpg" width="1600" height="800" alt="Home page of the Dreamway Constructions and Interiors website, with a modern villa at dusk behind the headline.">
+        <h3>Dreamway, a construction and interiors company</h3>
+        <dl>
+          <div><dt>What visitors can do</dt><dd>Turn 3D rooms around, drag a slider from empty plot to finished villa, and filter projects by type.</dd></div>
+          <div><dt>Getting in touch</dt><dd>Phone, WhatsApp and chat buttons stay on screen, so contacting the company is always one tap away.</dd></div>
+          <div><dt>Built with</dt><dd>React, Three.js and Tailwind CSS, using Lovable, an AI website builder.</dd></div>
+        </dl>
+      </article>
+
+      <h2 class="work-samples">Sample projects</h2>
+      <p class="work-intro">Two websites for made-up businesses, and two small apps for everyday problems. Open them, press everything, and try them on your phone.</p>
+
+      <article class="project project-lead">
+        <a class="shot-link" href="samples/drinks-labels/index.html" tabindex="-1" aria-hidden="true"><img class="shot" src="images/drinks-labels.jpg" width="1600" height="800" alt=""></a>
+        <h3>Product pages opened by a QR code</h3>
+        <dl>
+          <div><dt>The need</dt><dd>A drinks brand has recycling and ingredient details that won’t fit on a label.</dd></div>
+          <div><dt>How it works</dt><dd>Each label has its own QR code. Scanning it opens a page about that one drink, made for a phone.</dd></div>
+          <div><dt>Why it’s useful</dt><dd>Every drink uses the same page design, so adding a new one only means adding its details.</dd></div>
+        </dl>
+        <a class="open" href="samples/drinks-labels/index.html">Open the product pages</a>
+      </article>
+
+      <article class="project project-side">
+        <a class="shot-link" href="samples/bike-shop/index.html" tabindex="-1" aria-hidden="true"><img class="shot" src="images/bike-shop.jpg" width="1200" height="800" alt="" loading="lazy"></a>
+        <div>
+          <h3>Repair prices for a bike shop</h3>
+          <dl>
+            <dt>The need</dt><dd>Customers want to know what a repair costs before they bring the bike in.</dd>
+            <dt>How it works</dt><dd>They tick what needs fixing. The price and waiting time update, and those parts of the bike stand out.</dd>
+          </dl>
+          <a class="open" href="samples/bike-shop/index.html">Open the bike shop site</a>
+        </div>
+      </article>
+
+      <div class="project-pair">
+        <article class="project">
+          <a class="shot-link" href="https://kitchen-guardian-alpha.vercel.app" tabindex="-1" aria-hidden="true"><img class="shot" src="images/kitchen-guardian.jpg" width="1200" height="800" alt="" loading="lazy"></a>
+          <h3>Kitchen Guardian, a shopping list app</h3>
+          <dl>
+            <dt>The need</dt><dd>It’s easy to forget what has run out at home until you’re back from the shop.</dd>
+            <dt>How it works</dt><dd>Mark an item as low or out and it goes on the shopping list. Food that expires soon is shown first.</dd>
+          </dl>
+          <a class="open" href="https://kitchen-guardian-alpha.vercel.app">Open Kitchen Guardian</a>
+        </article>
+
+        <article class="project">
+          <a class="shot-link" href="https://switchpoint-app.vercel.app" tabindex="-1" aria-hidden="true"><img class="shot" src="images/switchpoint.jpg" width="1200" height="800" alt="" loading="lazy"></a>
+          <h3>SwitchPoint, reminders for leaving work</h3>
+          <dl>
+            <dt>The need</dt><dd>A reminder set for six o’clock doesn’t help if you leave at five.</dd>
+            <dt>How it works</dt><dd>Notes are sorted into office, home or anytime. Press “Leaving the office” to see the ones for home.</dd>
+          </dl>
+          <a class="open" href="https://switchpoint-app.vercel.app">Open SwitchPoint</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>What I can do for you</h2>
+      <div class="service">
+        <h3>A one-page website</h3>
+        <p>What you do, your prices or opening hours, and an easy way to contact you, all on one clear page.</p>
+      </div>
+      <div class="service">
+        <h3>Phone and layout fixes</h3>
+        <p>If your site looks broken on a phone, or text and images don’t line up, I’ll find the cause and fix it.</p>
+      </div>
+      <div class="service">
+        <h3>Getting your site online</h3>
+        <p>If you have the files but the site isn’t live, I’ll put it on a host such as Netlify, Vercel or GitHub Pages and connect your domain.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="wrap">
+      <h2>How a project runs</h2>
+      <ol>
+        <li><h3>We talk</h3><p>A short chat on Upwork about your business, your customers and what the site needs to do.</p></li>
+        <li><h3>You get a quote</h3><p>The price, the dates and exactly what’s included, in writing, before any work starts.</p></li>
+        <li><h3>I build it</h3><p>You’ll have a private link to watch progress and tell me what to change.</p></li>
+        <li><h3>We launch</h3><p>I put the site live, check it on phones and computers, and hand over the files and logins.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <h2>About me</h2>
+      <div>
+        <p>I’m Kumari, a web developer at the start of my freelance career. I take small, clearly defined projects, so you know exactly what you’re getting and yours gets my full attention.</p>
+        <p>For small sites like the drinks labels and the bike shop, I use plain HTML, CSS and JavaScript. That keeps them quick to load, with no paid plugins to renew. For more interactive sites, I use React.</p>
+        <p>I keep learning, too. In August 2026 I finished two GitHub Skills exercises: a fitness tracker built with React, Express and MongoDB, and a teacher login added to a school activities site.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Tell me about your project</h2>
+    <p class="contact-intro">Send me a message on Upwork. Tell me what your business does, what you need the website to do, and when you’d like it ready.</p>
+    <div class="footer">
+      <p>Kumari, freelance web developer</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (() => {
+    const stage = document.getElementById('stage');
+    const frame = document.getElementById('frame');
+    const handle = document.getElementById('handle');
+    const headline = document.getElementById('headline');
+    const device = document.getElementById('device');
+    let fit = 1;        // 0 = narrowest, 1 = full width
+    let intro = 0;      // id of the opening animation frame
+
+    const limits = () => {
+      const zoom = parseFloat(getComputedStyle(stage).getPropertyValue('--zoom')) || 1;
+      const max = stage.clientWidth - handle.offsetWidth;
+      return { zoom, max, min: Math.min(320 * zoom, max) };
+    };
+
+    function render(value) {
+      fit = Math.min(1, Math.max(0, value));
+      const { zoom, min, max } = limits();
+      const width = min + (max - min) * fit;
+      frame.style.width = width + 'px';
+      handle.style.left = (width - 2) + 'px'; // overlap the frame border
+      handle.style.marginLeft = '0';
+
+      const type = getComputedStyle(headline);
+      const low = parseFloat(type.getPropertyValue('--w-min'));
+      const high = parseFloat(type.getPropertyValue('--w-max'));
+      headline.style.setProperty('--w', (low + (high - low) * fit).toFixed(1));
+
+      const shown = Math.round(width / zoom);
+      const name = shown < 500 ? 'phone' : shown < 820 ? 'tablet' : 'laptop';
+      if (device.textContent !== name) device.textContent = name;
+      handle.setAttribute('aria-valuenow', Math.round(fit * 100));
+      handle.setAttribute('aria-valuetext', `${name}, ${shown} pixels wide`);
+    }
+
+    const stopIntro = () => cancelAnimationFrame(intro);
+
+    handle.addEventListener('pointerdown', (event) => {
+      stopIntro();
+      handle.setPointerCapture(event.pointerId);
+      const startX = event.clientX;
+      const startWidth = frame.offsetWidth;
+      const { min, max } = limits();
+      const move = (e) => render((startWidth + e.clientX - startX - min) / (max - min || 1));
+      const end = () => {
+        handle.removeEventListener('pointermove', move);
+        handle.removeEventListener('pointerup', end);
+        handle.removeEventListener('pointercancel', end);
+      };
+      handle.addEventListener('pointermove', move);
+      handle.addEventListener('pointerup', end);
+      handle.addEventListener('pointercancel', end);
+    });
+
+    handle.addEventListener('keydown', (event) => {
+      const next = {
+        ArrowLeft: fit - 0.05, ArrowDown: fit - 0.05,
+        ArrowRight: fit + 0.05, ArrowUp: fit + 0.05,
+        Home: 0, End: 1
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      stopIntro();
+      render(next);
+    });
+
+    addEventListener('resize', () => render(fit));
+
+    // Opening moment: the sample grows from phone to full width once.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      render(1);
+    } else {
+      render(0);
+      const ease = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+      const play = () => {
+        const start = performance.now() + 350;
+        const tick = (now) => {
+          const t = Math.min(1, Math.max(0, (now - start) / 1500));
+          render(ease(t));
+          if (t < 1) intro = requestAnimationFrame(tick);
+        };
+        intro = requestAnimationFrame(tick);
+      };
+      Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(play);
+    }
+  })();
+</script>
+</body>
+</html>
